@@ -1,0 +1,5 @@
+rule_id,rule_name,rule_type,active,conditions,conditions_match,actions,last_fired_at,fire_count,created_at,updated_at
+C-201,Notify requester on new ticket,trigger,true,status=new,all,notify requester: Thanks for contacting us; add tag: new,2026-12-02,42,2026-01-10,2026-11-20
+C-202,Close solved tickets,automation,true,status=solved;hours since solved=96,all,set status: closed,2026-12-01,300,2026-01-15,2026-12-01
+C-203,Escalate urgent tickets,trigger,true,priority=urgent;status=open,all,assign group: Support; add tag: urgent,2026-12-01,55,2026-02-01,2026-11-25
+C-204,Tag VIP requesters,trigger,true,group=Support;priority=high,all,add tag: vip,2026-12-02,30,2026-03-01,2026-11-28

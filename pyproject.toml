@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zendesk-trigger-doctor"
+version = "1.0.0"
+description = "Audit a Zendesk triggers and automations CSV export for dead, impossible, looping, and duplicated rules"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[project.scripts]
+zendesk-trigger-doctor = "zendesk_trigger_doctor:main_entry"
+
+[tool.setuptools]
+py-modules = ["zendesk_trigger_doctor"]

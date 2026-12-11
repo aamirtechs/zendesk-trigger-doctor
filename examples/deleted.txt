@@ -1,0 +1,4 @@
+# Deleted custom fields and groups
+legacy_region
+old_priority
+Legacy Support

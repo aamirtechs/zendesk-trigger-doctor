@@ -1,0 +1,31 @@
+rule_id,rule_name,rule_type,active,conditions,conditions_match,actions,last_fired_at,fire_count,created_at,updated_at
+R-101,Notify requester on new ticket,trigger,true,status=new,all,notify requester: Thanks for contacting us; add tag: new,2026-12-01,120,2026-01-10,2026-11-20
+R-102,Notify requester on new ticket,trigger,true,status=new,all,notify requester: Thanks for contacting us; add tag: new,2026-12-02,98,2026-01-10,2026-11-21
+R-103,Refund request routing,trigger,true,status=open;status=solved,all,assign group: Billing; add tag: refund,2026-11-15,45,2026-02-01,2026-11-15
+R-104,Old VIP escalation,trigger,true,priority=urgent,all,assign group: Support; add tag: vip,2026-06-01,30,2026-01-15,2026-06-01
+R-105,Never used welcome,trigger,true,status=new;type=question,all,notify requester: Welcome to support,,0,2026-02-01,2026-02-01
+R-106,Empty rule,trigger,true,status=open,all,,2026-11-20,12,2026-03-01,2026-11-20
+R-107,Auto solve on reply,trigger,true,status=pending,all,set status: solved; add tag: auto-solved,2026-11-28,200,2026-03-10,2026-11-28
+R-108,Auto close solved tickets,automation,true,status=solved,all,set status: closed,2026-12-02,500,2026-01-20,2026-12-01
+R-109,Hourly nudge forever,automation,true,group=Support,all,notify agent: Please check this ticket,2026-12-02,900,2026-04-01,2026-12-01
+R-110,Escalate to legacy team,trigger,true,priority=high,all,assign group: Legacy Support,2026-11-25,60,2026-05-01,2026-11-25
+R-111,Route by old field,trigger,true,legacy_region=EMEA,all,assign group: Support,2026-11-22,40,2026-05-10,2026-11-22
+R-112,Tag everything,trigger,true,,all,add tag: everything; add tag: all; add tag: audit; add tag: review; add tag: extra; add tag: more,2026-11-30,300,2026-06-01,2026-11-30
+R-113,Low fire rule,trigger,true,status=open;priority=low,all,add tag: low,2026-11-29,3,2026-07-01,2026-11-29
+R-114,Refund routing automation,automation,true,status=open;status=solved,any,add tag: refund-auto,2026-11-27,25,2026-07-15,2026-11-27
+R-101,Second copy of R-101,trigger,true,status=pending;priority=normal,all,add tag: copy,2026-11-26,10,2026-08-01,2026-11-26
+R-116,Bad fire count,trigger,true,type=incident,all,add tag: bad-count,2026-11-24,many,2026-08-10,2026-11-24
+R-117,Bad last fired date,trigger,true,status=pending;group=Support,all,add tag: bad-date,not-a-date,7,2026-08-15,2026-11-24
+R-118,Future last fired,trigger,true,status=hold,all,add tag: future,2026-12-10,15,2026-08-20,2026-11-24
+R-119,Broken row
+R-120,,trigger,true,status=open,all,add tag: noname,2026-11-23,5,2026-08-25,2026-11-23
+R-121,Inactive old rule,trigger,false,status=open;type=problem,all,add tag: old,2026-01-05,2,2026-01-05,2026-01-05
+R-122,Redundant condition,trigger,true,status=open;status=open;priority=high,all,add tag: dup,2026-11-26,15,2026-09-01,2026-11-26
+R-123,Unknown type,workflow,true,status=new;channel=email,all,add tag: mystery,2026-11-25,20,2026-09-05,2026-11-25
+R-124,Bad active flag,trigger,maybe,status=open;group=Billing,all,add tag: maybe-active,2026-11-25,8,2026-09-10,2026-11-25
+R-125,Close solved after a week,automation,true,status=solved;hours since solved=168,all,set status: closed,2026-12-01,700,2026-02-01,2026-12-01
+R-126,Solved auto reply,trigger,true,status=solved,all,set status: solved,2026-11-21,80,2026-09-15,2026-11-21
+R-127,Six action rule,trigger,true,status=new;priority=normal,all,notify requester: Hello; add tag: a; add tag: b; add tag: c; add tag: d; add tag: e,2026-11-30,40,2026-09-20,2026-11-30
+R-128,Case variant duplicate,trigger,true,STATUS=New,all,notify requester: Hi there,2026-11-24,33,2026-09-25,2026-11-24
+R-129,Automation with no conditions,automation,true,,all,add tag: hourly,2026-12-02,800,2026-10-01,2026-12-01
+R-130,Bad updated date,trigger,true,status=pending;priority=low,all,add tag: bad-updated,2026-11-23,11,2026-10-05,32/13/2026
